@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ocean Breeze Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-icon">〰</span><span>Ocean Breeze<span class="brand-small">PERSONAL LIBRARY</span></span></a>
+      <div class="side-label">YOUR LIBRARY</div>
+      <nav>
+        <button class="nav-link active" data-view="all"><span>▦</span> All Books <b id="nav-total">0</b></button>
+        <button class="nav-link" data-view="reading"><span>◷</span> Currently Reading</button>
+        <button class="nav-link" data-view="want"><span>＋</span> Want to Read</button>
+        <button class="nav-link" data-view="completed"><span>✓</span> Completed</button>
+        <button class="nav-link" data-view="list"><span>☰</span> Reading List <b id="nav-list">0</b></button>
+      </nav>
+      <div class="sidebar-note">
+        <div class="wave-art">〰　〰</div>
+        <strong>A little reading,<br> a little daydreaming.</strong>
+        <p>Your next favorite story is waiting for you.</p>
+      </div>
+      <div class="sidebar-footer">A calm place for your stories <span>✦</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">YOUR PERSONAL READING SPACE</div><h1>Find your next <em>escape.</em></h1><p class="subtitle">A peaceful place to keep track of every story you love.</p></div>
+        <div class="topbar-actions">
+          <button class="secondary-button" id="undo-button">↶ Undo</button>
+          <button class="primary-button" id="open-add">＋ Add a book</button>
+        </div>
+      </header>
+
+      <section class="welcome-banner">
+        <div class="banner-copy"><span class="banner-kicker">TAKE A MOMENT FOR YOURSELF</span><h2>Let the pages<br>take you somewhere.</h2><p>Every book is a new little adventure.</p></div>
+        <div class="banner-decoration"><span class="sun">☼</span><span class="wave wave-one"></span><span class="wave wave-two"></span><span class="wave wave-three"></span><span class="tiny-star">✦</span></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><span class="stat-icon blue">▤</span><div><span class="stat-label">TOTAL BOOKS</span><strong id="stat-total">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon teal">◷</span><div><span class="stat-label">READING NOW</span><strong id="stat-reading">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon aqua">✓</span><div><span class="stat-label">COMPLETED</span><strong id="stat-completed">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon pale">♡</span><div><span class="stat-label">WANT TO READ</span><strong id="stat-want">0</strong></div></article>
+      </section>
+
+      <section class="library-section">
+        <div class="section-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2 id="section-title">All Books</h2></div><div class="view-label">✧ YOUR SHELF</div></div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search title or author..."></label>
+          <select id="genre-filter" aria-label="Filter by genre"><option value="">All genres</option></select>
+          <select id="sort-select" aria-label="Sort books"><option value="recent">Recently added</option><option value="title">Title A–Z</option><option value="author">Author A–Z</option></select>
+        </div>
+        <div id="book-grid" class="book-grid"></div>
+        <div id="empty-state" class="empty-state hidden"><div>🌊</div><h3>No books found</h3><p>Try changing your search or add a new book to your collection.</p><button class="secondary-button" id="empty-add">Add your first book</button></div>
+      </section>
+      <footer class="main-footer">Made for readers who always have room for one more book. <span>✦</span></footer>
+    </main>
+  </div>
+
+  <dialog id="book-dialog">
+    <form id="book-form" class="book-form">
+      <div class="dialog-top"><div><div class="eyebrow">GROW YOUR COLLECTION</div><h2 id="dialog-title">Add a book</h2></div><button type="button" class="close-button" id="close-dialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="edit-id">
+      <label>Book ID<input id="book-id" type="number" min="1" max="2147483647" step="1" required placeholder="Example: 1"></label>
+      <label>Title<input id="book-title" required placeholder="Book title"></label>
+      <label>Author<input id="book-author" required placeholder="Author name"></label>
+      <div class="form-row"><label>Genre<input id="book-genre" required placeholder="Fantasy, Romance..."></label><label>Reading status<select id="book-status"><option>Want to Read</option><option>Currently Reading</option><option>Completed</option></select></label></div>
+      <label>Cover image URL <span class="optional">(optional)</span><input id="book-cover" type="url" placeholder="https://..."></label>
+      <p class="form-hint">Your collection is saved by the C++ program in books.txt.</p>
+      <div class="dialog-actions"><button type="button" class="secondary-button" id="cancel-dialog">Cancel</button><button class="primary-button" type="submit">Save book</button></div>
+    </form>
+  </dialog>
+  <dialog id="rec-dialog">
+    <div class="book-form">
+      <div class="dialog-top"><div><div class="eyebrow">YOU MIGHT ALSO LIKE</div><h2 id="rec-title">Recommendations</h2></div><button type="button" class="close-button" id="close-rec" aria-label="Close">×</button></div>
+      <div id="rec-list"></div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
